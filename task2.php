@@ -5,10 +5,10 @@ function formatPrice($p) {
 $data = "молоко:80, хлеб:45, сыр:320, яблоки:150, кофе:540";
 $names = [];
 $prices = [];
-//разделение строки на 2 массива по "," убираем пробел trim сортируем инд
+//разделение строки на массивы, убираем пробелы trim 
 $items = explode(",", $data);
 foreach ($items as $item) {
-    $parts = explode(":", trim($item));
+    $parts = explode(":", trim($item)); //массив 2 эл
     $names[] = $parts[0];
     $prices[] = (int)$parts[1];
 }
@@ -21,5 +21,5 @@ echo "Самый дорогой товар: " . formatPrice($maxPrice) . "\n";
 echo "Самый дешёвый товар: " . formatPrice($minPrice) . "\n";
 echo "Средняя цена: " . formatPrice($avgPrice) . "\n";
 sort($names);
-echo "Список товаров: " . implode(", ", $names);
+echo "Список товаров: " . implode(", ", $names); //обратное explode
 ?>
